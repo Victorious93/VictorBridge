@@ -21,7 +21,7 @@ Use the live PR list to confirm ownership. Before editing a shared file, check a
 | VB-11 | Open | Android Manager (later) | Android USB-serial drivers and esptool-protocol flashing over OTG for the ESP32 family |
 | VB-12 | Open | Android Manager (later) | Pico UF2 copy and Pi SD-card writing from the phone; rpiboot later |
 | VB-13 | Open | firmware, host tools (later) | OTA updates: ESP32 two-slot signed updates, Pi updates over SSH, with pairing |
-| VB-14 | Open | PC helper (later) | PC helper that builds, stores and serves catalog firmware to the phone |
+| VB-14 | Open | PC helper (later) | PC helper that builds, stores and serves catalog firmware to the phone. Optional link to the separate repo [Victorious93/victorious-flash](https://github.com/Victorious93/victorious-flash) for writing Raspberry Pi SD cards; victorious-flash can read the catalog to offer Pi images. A link, not a merge |
 | VB-15 | Open | optional AI tool layer (later) | Optional AI tool layer, read-only tools first; any flash needs owner confirmation |
 | VB-16 | Open | catalog/projects/ | Outdoor Wi-Fi reach recipe (Pi or ESP32 repeater) as a catalog entry |
 
