@@ -9,6 +9,7 @@ See the [contributor roadmap](docs/ROADMAP.md) for ownership, file boundaries an
 - VB-02 S3 build fix [#2](https://github.com/Victorious93/VictorBridge/pull/2) and VB-05 local provisioning design [#3](https://github.com/Victorious93/VictorBridge/pull/3) merged; [Linux and S3 main CI](https://github.com/Victorious93/VictorBridge/actions/runs/52130928205) passed. Provisioning implementation, Pi/Pico bench reports and S3 physical networking remain pending. No board has been certified.
 - VB-06, Victorious, [#5](https://github.com/Victorious93/VictorBridge/pull/5) — S3 native firmware answers VB1 status. Built and CI-tested. Bench checks pending.
 - VB-07 to VB-16 catalog plan added; VB-07 catalog layout done in CI ([#8](https://github.com/Victorious93/VictorBridge/pull/8), Victorious). The phone is the main controller, the PC is an optional helper, and other fleet repos stay separate and join as catalog entries or optional add-ons. See the [contributor roadmap](docs/ROADMAP.md).
+- VB-17, Victorious, [#10](https://github.com/Victorious93/VictorBridge/pull/10) — VictorCloud catalog entry: Pi home cloud from the separate VictorCloud repo. Done in CI. Design only; nothing built or tested on hardware.
 
 ## First milestone — shared status
 
