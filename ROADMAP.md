@@ -12,6 +12,7 @@ See the [contributor roadmap](docs/ROADMAP.md) for ownership, file boundaries an
 - VB-17, Victorious, [#10](https://github.com/Victorious93/VictorBridge/pull/10) — VictorCloud catalog entry: Pi home cloud from the separate VictorCloud repo. Done in CI. Design only; nothing built or tested on hardware.
 - VB-08, Victorious, [#11](https://github.com/Victorious93/VictorBridge/pull/11) — first catalog entries: MicroPython, VictorModem, pyra-claw, BakerPi, VictorLinux Pi edition and Raspberry Pi OS. Done in CI. Catalog data only; nothing flashed or tested on hardware.
 - VB-09, Victorious, [#13](https://github.com/Victorious93/VictorBridge/pull/13) — CI firmware manifest with flash offsets and SHA-256 for the VB1 status S3 firmware. Done in CI. Built and CI-tested; not flashed on a board.
+- VB-10, Victorious — Android Manager design: catalog browser, board detection, flash plan, confirmations. In progress.
 
 ## First milestone — shared status
 

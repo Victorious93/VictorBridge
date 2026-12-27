@@ -39,6 +39,8 @@ The [catalog](catalog/README.md) lists board models and projects. It has one fil
 
 The S3 CI job also uploads the built firmware files and a manifest with flash offsets, sizes and SHA-256 values. See [docs/manifest.md](docs/manifest.md).
 
+The planned Android Manager, where the phone is the controller for flashing boards, is described in [docs/android-manager.md](docs/android-manager.md). It is a design only.
+
 See [ROADMAP.md](ROADMAP.md) for board targets and acceptance tests.
 
 ## Security checks
