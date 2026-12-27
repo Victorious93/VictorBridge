@@ -38,3 +38,7 @@ Build only. The target is a native USB network interface with IPv4 NAT over a 2.
 The [catalog](catalog/README.md) lists board models and projects. It has one file per ESP32, Pico and Raspberry Pi model in `catalog/boards/`, and project entries in `catalog/projects/`, starting with the VB1 status firmware for the ESP32-S3, the [VictorCloud](https://github.com/Victorious93/VictorCloud) home cloud entry for the Raspberry Pi 4 and Pi 5, and entries for MicroPython (ESP32 family and Pico), VictorModem, Pyra Claw, BakerPi, the VictorLinux Pi edition and Raspberry Pi OS. `python3 tools/check_catalog.py` checks the files, and CI runs it too. The catalog only describes boards and projects. It does not flash anything.
 
 See [ROADMAP.md](ROADMAP.md) for board targets and acceptance tests.
+
+## Security checks
+
+`.github/workflows/security-scan.yml` scans for committed secrets (gitleaks, full git history) and known-vulnerable dependencies (osv-scanner, plus direct Gradle dependencies) on every pull request, on pushes to `main` and weekly. It is report-only: findings show as warnings and in the run summary, with secret values redacted, and never block a merge.
