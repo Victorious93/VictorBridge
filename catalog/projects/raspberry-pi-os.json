@@ -1,0 +1,38 @@
+{
+  "id": "raspberry-pi-os",
+  "name": "Raspberry Pi OS",
+  "source": {
+    "repo": "RPi-Distro/pi-gen",
+    "ref": "ef670ac8d460d683c25cebdfededcdf782d7ae92"
+  },
+  "boards": [
+    "pi-zero",
+    "pi-zero-w",
+    "pi-zero-2-w",
+    "pi-3",
+    "pi-4",
+    "pi-5",
+    "cm4"
+  ],
+  "runtime": "raspberry-pi-os",
+  "build": {
+    "where": "none",
+    "steps": [
+      "Download the image for the board from the official Raspberry Pi download server, or use Raspberry Pi Imager.",
+      "Write it to a microSD card, or to CM4 eMMC with rpiboot."
+    ]
+  },
+  "artifacts": [],
+  "flash_methods": [
+    "sd-image"
+  ],
+  "setup_contract": "none",
+  "status": {
+    "implemented": false,
+    "built": false,
+    "ci_tested": false,
+    "physically_verified": false
+  },
+  "credentials_needed": true,
+  "notes": "Official sources: https://www.raspberrypi.com/software/operating-systems/ and https://downloads.raspberrypi.com/ (image folders raspios_arm64, raspios_lite_arm64, raspios_lite_armhf and raspios_oldstable_lite_armhf were reachable on Dec 27, 2026). The source repo is the official image build tool pi-gen. Which image fits which board was not checked board by board here; 32-bit boards such as Pi Zero and Pi Zero W need a 32-bit (armhf) image. [Likely] No artifacts are stored here. Raspberry Pi Imager can set a user login and Wi-Fi; never stored here."
+}

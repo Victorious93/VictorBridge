@@ -1,0 +1,36 @@
+{
+  "id": "victorlinux-pi",
+  "name": "VictorLinux Raspberry Pi edition",
+  "source": {
+    "repo": "Victorious93/VictorLinux",
+    "ref": "00b744b06811d4ee6b7f1b0c51ef58a109125a57",
+    "path": "pi-edition"
+  },
+  "boards": [
+    "pi-4",
+    "pi-5",
+    "pi-zero-2-w"
+  ],
+  "runtime": "debian-13-arm64",
+  "build": {
+    "where": "pc-or-ci",
+    "steps": [
+      "Run: sudo ./pi-edition/build.sh --profile pi-headless (Pi 5, Pi 4, Zero 2 W).",
+      "Or: sudo ./pi-edition/build.sh --profile pi-desktop (Pi 5, Pi 4).",
+      "Output: out/pi/*.img.xz with .sha256."
+    ]
+  },
+  "artifacts": [],
+  "flash_methods": [
+    "sd-image"
+  ],
+  "setup_contract": "none",
+  "status": {
+    "implemented": true,
+    "built": false,
+    "ci_tested": false,
+    "physically_verified": false
+  },
+  "credentials_needed": true,
+  "notes": "docs/raspberry-pi.md lists Pi 5 and Pi 4 for both profiles and Zero 2 W for pi-headless only, and says the edition has never booted. Pi 3 and older and Pi Zero / Zero W are listed as not supported. The Pi image workflow built both profiles on a recent pull request, but no Pi image run was found for this main commit, so built and ci_tested are false. First-boot setup asks the owner to set a password; never stored here."
+}

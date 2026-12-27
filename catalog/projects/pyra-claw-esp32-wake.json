@@ -1,0 +1,34 @@
+{
+  "id": "pyra-claw-esp32-wake",
+  "name": "Pyra Claw ESP32 wake node firmware",
+  "source": {
+    "repo": "Victorious93/pyra-claw",
+    "ref": "e6436ac34e229242fe513b386ea8ee7d2372bf01",
+    "path": "firmware/esp32-wake"
+  },
+  "boards": [
+    "esp32"
+  ],
+  "runtime": "arduino",
+  "build": {
+    "where": "pc-or-ci",
+    "steps": [
+      "Install PlatformIO.",
+      "In firmware/esp32-wake run: pio run (env esp32dev).",
+      "Artifact names and offsets are added in VB-09."
+    ]
+  },
+  "artifacts": [],
+  "flash_methods": [
+    "pc-esptool"
+  ],
+  "setup_contract": "fleet-v1",
+  "status": {
+    "implemented": true,
+    "built": true,
+    "ci_tested": true,
+    "physically_verified": false
+  },
+  "credentials_needed": true,
+  "notes": "firmware/esp32-wake/platformio.ini builds only env esp32dev (classic ESP32). BakerPi-Installer notes that ESP32-S3 is not supported for this firmware. The repo says it is untested on real hardware. The firmware build passed in the repo CI on this commit. Provisioning uses USB serial fleet contract v1 and asks for Wi-Fi and MQTT logins and tokens, entered on the device and never stored here."
+}

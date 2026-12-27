@@ -49,7 +49,7 @@ A project may only list flash methods that every board it supports allows.
 
 ## Projects
 
-See [schema/project.schema.md](schema/project.schema.md). The first entry, [projects/vb1-status-s3.json](projects/vb1-status-s3.json), describes the VB1 status firmware for the ESP32-S3 from this repo. More entries come in VB-08.
+See [schema/project.schema.md](schema/project.schema.md). The first entry, [projects/vb1-status-s3.json](projects/vb1-status-s3.json), describes the VB1 status firmware for the ESP32-S3 from this repo. VB-08 adds MicroPython, VictorModem, Pyra Claw, BakerPi, the VictorLinux Pi edition and Raspberry Pi OS. VictorModem and Pyra Claw each have two entries, because a Pi hub and an ESP32 node use different install methods.
 
 ## How to add an entry
 
