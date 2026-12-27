@@ -38,7 +38,7 @@ for key in BRIDGE_EXTERNAL_NETIF_STATION BRIDGE_DATA_FORWARDING_NETIF_USB LWIP_I
     grep -qx "CONFIG_$key=y" sdkconfig || { echo "Missing $key" >&2; exit 1; }
 done
 # USB network interface: accept the legacy flag on esp_tinyusb 2.x, otherwise
-# require the 3.x ECM/RNDIS mode and refuse a disabled network driver.
+# require the 3.x NCM mode and refuse a disabled or ECM/RNDIS driver.
 if ! grep -qx 'CONFIG_TINYUSB_NET_ENABLED=y' sdkconfig; then
     grep -qx 'CONFIG_TINYUSB_NET_MODE_NCM=y' sdkconfig || { echo 'Missing TINYUSB_NET_ENABLED or TINYUSB_NET_MODE_NCM' >&2; exit 1; }
     if grep -Eq '^CONFIG_TINYUSB_NET_MODE_(NONE|ECM_RNDIS)=y' sdkconfig; then echo 'USB network mode is not NCM' >&2; exit 1; fi
