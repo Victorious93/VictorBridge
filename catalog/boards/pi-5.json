@@ -1,0 +1,12 @@
+{
+  "id": "pi-5",
+  "name": "Raspberry Pi 5",
+  "family": "raspberry-pi",
+  "chip": "BCM2712",
+  "usb": null,
+  "flash_methods": [
+    "sd-image",
+    "ota"
+  ],
+  "notes": "Boots from a microSD card. Has Ethernet and Wi-Fi."
+}

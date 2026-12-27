@@ -1,0 +1,13 @@
+{
+  "id": "cm4",
+  "name": "Raspberry Pi Compute Module 4",
+  "family": "raspberry-pi",
+  "chip": "BCM2711",
+  "usb": null,
+  "flash_methods": [
+    "sd-image",
+    "rpiboot",
+    "ota"
+  ],
+  "notes": "Lite models boot from a microSD card on the carrier board. Models with eMMC are written over USB with rpiboot. Needs a carrier board."
+}

@@ -1,0 +1,11 @@
+{
+  "id": "pi-zero",
+  "name": "Raspberry Pi Zero",
+  "family": "raspberry-pi",
+  "chip": "BCM2835",
+  "usb": "native usb",
+  "flash_methods": [
+    "sd-image"
+  ],
+  "notes": "Boots from a microSD card. The USB data port can act as a USB device. No onboard radio."
+}

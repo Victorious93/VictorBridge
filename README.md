@@ -33,4 +33,8 @@ This separate ESP-IDF build replaces MicroPython if flashed. Run `bash build-s3.
 
 Build only. The target is a native USB network interface with IPv4 NAT over a 2.4 GHz station. Use a board with separate UART and native USB ports for bench testing. Web provisioning and SoftAP are disabled. No VictorBridge credential provisioning yet. Use an isolated test board without saved credentials. Upstream Wi-Fi helpers can log secrets at info level. Keep logging restricted and never publish raw logs.
 
+## Board catalog
+
+The [catalog](catalog/README.md) lists board models and projects. It has one file per ESP32, Pico and Raspberry Pi model in `catalog/boards/`, and project entries in `catalog/projects/`, starting with the VB1 status firmware for the ESP32-S3. `python3 tools/check_catalog.py` checks the files, and CI runs it too. The catalog only describes boards and projects. It does not flash anything.
+
 See [ROADMAP.md](ROADMAP.md) for board targets and acceptance tests.

@@ -1,0 +1,13 @@
+{
+  "id": "esp32-s3",
+  "name": "ESP32-S3",
+  "family": "esp32",
+  "chip": "ESP32-S3",
+  "usb": "native usb or usb-serial",
+  "flash_methods": [
+    "otg-serial",
+    "pc-esptool",
+    "ota"
+  ],
+  "notes": "The chip has native USB (USB Serial/JTAG and USB OTG). Many boards also have a separate USB-to-UART bridge port."
+}

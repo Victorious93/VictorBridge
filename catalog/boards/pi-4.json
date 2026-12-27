@@ -1,0 +1,12 @@
+{
+  "id": "pi-4",
+  "name": "Raspberry Pi 4 Model B",
+  "family": "raspberry-pi",
+  "chip": "BCM2711",
+  "usb": null,
+  "flash_methods": [
+    "sd-image",
+    "ota"
+  ],
+  "notes": "Boots from a microSD card. Has Ethernet and Wi-Fi."
+}

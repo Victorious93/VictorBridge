@@ -1,0 +1,34 @@
+{
+  "id": "vb1-status-s3",
+  "name": "VictorBridge VB1 status on the ESP32-S3 USB network firmware",
+  "source": {
+    "repo": "Victorious93/VictorBridge",
+    "ref": "main",
+    "path": "firmware/s3"
+  },
+  "boards": [
+    "esp32-s3"
+  ],
+  "runtime": "esp-idf",
+  "build": {
+    "where": "pc",
+    "steps": [
+      "Activate ESP-IDF 5.5.2 (Git and internet access are needed).",
+      "Run: bash build-s3.sh",
+      "The build output is written under .build/. Artifact names and offsets are added in VB-09."
+    ]
+  },
+  "artifacts": [],
+  "flash_methods": [
+    "pc-esptool"
+  ],
+  "setup_contract": "vb1",
+  "status": {
+    "implemented": true,
+    "built": true,
+    "ci_tested": true,
+    "physically_verified": false
+  },
+  "credentials_needed": false,
+  "notes": "Built and CI-tested only (VB-06). Not flashed or tested on a board yet. Bench checks are listed in firmware/s3/README.md. Phone flashing over OTG is planned in VB-11 and is not listed until it is tested."
+}
