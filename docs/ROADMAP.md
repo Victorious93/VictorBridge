@@ -8,11 +8,11 @@ Use the live PR list to confirm ownership. Before editing a shared file, check a
 
 | ID | Owner or availability at planning time | Scope and files | Completion evidence |
 | --- | --- | --- | --- |
-| VB-01 | Codex · [branch PR](https://github.com/Victorious93/VictorBridge/pulls?q=is%3Apr+head%3Acodex%2Fvb1-capabilities) | victorbridge.py, test_capabilities.py, README and roadmaps | Nine local tests passed. Run both commands against real boards next |
-| VB-02 | Merged · [#2](https://github.com/Victorious93/VictorBridge/pull/2) | build-s3.sh and CI workflow | ESP-IDF S3 build passed on [main CI](https://github.com/Victorious93/VictorBridge/actions/runs/52130928205); USB networking and NAT remain bench checks |
+| VB-01 | Done · Codex · [#1](https://github.com/Victorious93/VictorBridge/pull/1) | victorbridge.py, test_capabilities.py, README and roadmaps | Merged to main at 6339304. Nine local tests passed. Run both commands against real boards next |
+| VB-02 | Done · Victorious · [#2](https://github.com/Victorious93/VictorBridge/pull/2) | build-s3.sh and CI workflow | ESP-IDF S3 build passed on [main CI](https://github.com/Victorious93/VictorBridge/actions/runs/52130928205); USB networking and NAT remain bench checks |
 | VB-03 | Open | docs/bench/pi.md | Capture Pi Zero v1.3 with and without adapter, Zero 2 W, Pi 4 and 5. Compare with kernel inventory |
 | VB-04 | Open | docs/bench/mcu.md | Compare Pico and Pico 2 with W variants and ESP32 family. Record console type, reset and reconnect |
-| VB-05 | Design complete · [#3](https://github.com/Victorious93/VictorBridge/pull/3) | docs/provisioning.md | [Local provisioning design](provisioning.md) merged; implementation and physical verification pending |
+| VB-05 | Done (design) · Victorious · [#3](https://github.com/Victorious93/VictorBridge/pull/3) | docs/provisioning.md | [Local provisioning design](provisioning.md) merged; implementation and physical verification pending |
 | VB-06 | Depends on VB-02 and VB-05 | firmware/s3/ | Port status and verify DHCP, DNS, reconnect and secret-free logging on a bench board |
 
 ## Shared contract
