@@ -52,6 +52,39 @@ def status():
     return {"version": 1, "board": board, "platform": sys.platform, "links": links}
 
 
+def capabilities(data):
+    """Report observed interfaces only. Never infer a radio from a model name."""
+    links = data["links"]
+    wireless = [name for name, _, flag in links if flag is True]
+    uncertain = "warning" in data or any(flag is None for _, _, flag in links)
+    result = {"version": 1, "wireless_interfaces": wireless,
+              "wireless_detection": "detected" if wireless else
+              ("unknown" if uncertain else "not_detected")}
+    for key in ("board", "platform", "warning"):
+        if key in data:
+            result[key] = data[key]
+    return result
+
+
+def parse_reply(line):
+    if len(line) > 4096:
+        raise ValueError("oversized serial response")
+    try:
+        data = json.loads(line[4:].decode("utf-8"))
+    except (ValueError, RecursionError) as exc:
+        raise ValueError("invalid status JSON") from exc
+    if (not isinstance(data, dict) or type(data.get("version")) is not int
+            or data["version"] != 1 or not isinstance(data.get("links"), list)):
+        raise ValueError("unsupported status response")
+    for link in data["links"]:
+        if (not isinstance(link, list) or len(link) != 3
+                or not isinstance(link[0], str) or not link[0]
+                or not isinstance(link[1], str)
+                or (link[2] is not None and type(link[2]) is not bool)):
+            raise ValueError("invalid status link")
+    return data
+
+
 def serve():
     while True:
         try:
@@ -91,10 +124,7 @@ def remote(path, timeout=8):
                 while b"\n" in buf:
                     line, buf = buf.split(b"\n", 1)
                     if line.startswith(b"VB1 {"):
-                        data = json.loads(line[4:])
-                        if data.get("version") != 1 or not isinstance(data.get("links"), list):
-                            raise ValueError("unsupported status response")
-                        return data
+                        return parse_reply(line)
                 if len(buf) > 4096:
                     raise ValueError("oversized serial response")
             raise TimeoutError("no VictorBridge v1 reply")
@@ -106,14 +136,18 @@ def main():
     if MICRO:
         serve()
         return
+    import termios
     import argparse
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["status"])
+    parser.add_argument("command", choices=["status", "capabilities"])
     parser.add_argument("--serial", help="MicroPython serial device at 115200 baud")
     args = parser.parse_args()
     try:
-        print(json.dumps(remote(args.serial) if args.serial else status(), indent=2))
-    except (OSError, ValueError) as exc:
+        data = remote(args.serial) if args.serial else status()
+        if args.command == "capabilities":
+            data = capabilities(data)
+        print(json.dumps(data, indent=2))
+    except (OSError, ValueError, termios.error) as exc:
         parser.exit(1, "VictorBridge: %s\n" % exc)
 
 

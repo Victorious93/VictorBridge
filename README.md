@@ -8,6 +8,7 @@ On Raspberry Pi OS or Ubuntu with Python 3, run from this checkout:
 
 ```sh
 python3 victorbridge.py status
+python3 victorbridge.py capabilities
 python3 -m unittest -v
 ```
 
@@ -15,7 +16,10 @@ For an ESP32 or Pico, install the [MicroPython firmware for the exact board](htt
 
 ```sh
 python3 victorbridge.py status --serial /dev/ttyACM0
+python3 victorbridge.py capabilities --serial /dev/ttyACM0
 ```
+
+`capabilities` summarizes the existing status reply on the host. `detected` includes disconnected wireless interfaces. `not_detected` means the inventory exposed none. `unknown` means discovery was incomplete and no wireless interface was confirmed. This does not establish onboard radio support, USB gadget mode or internet connectivity.
 
 UART bridge boards often appear as /dev/ttyUSB0. Use a data cable and a trusted local serial connection. Opening a port may reset the board. Ctrl-C in a serial console stops the MicroPython loop. The serial console can expose a REPL, so keep it private.
 
