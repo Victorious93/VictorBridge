@@ -11,7 +11,7 @@ VB-09 adds a manifest for firmware built in CI. After the ESP32-S3 build, CI run
 | `format` | string | Always `victorbridge-manifest` |
 | `version` | integer | Always `1` |
 | `project` | string | Catalog project id, for example `vb1-status-s3` |
-| `source_commit` | string | Commit of this repo that was built, 7 to 40 lowercase hex characters |
+| `source_commit` | string | Commit of this repo that was built, 7 to 40 lowercase hex characters. On a pull request this is the head commit of the PR branch |
 | `chip` | string | Chip from `extra_esptool_args.chip` in the build's `flasher_args.json`, for example `esp32s3` |
 | `flash_settings` | object | `flash_mode`, `flash_freq` and `flash_size` from `flasher_args.json` |
 | `artifacts` | list | One item per flashable file, sorted by offset |

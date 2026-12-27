@@ -24,11 +24,13 @@ jobs:
           source /opt/esp/idf/export.sh
           bash build-s3.sh
       - shell: bash
+        env:
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           args=$(find .build -path '*/build/flasher_args.json' | sort | tail -1)
           test -n "$args" || { echo 'flasher_args.json not found'; exit 1; }
           build=$(dirname "$args")
-          python3 "$GITHUB_WORKSPACE/tools/make_manifest.py" "$build" --project vb1-status-s3 --commit "$GITHUB_SHA"
+          python3 "$GITHUB_WORKSPACE/tools/make_manifest.py" "$build" --project vb1-status-s3 --commit "${PR_HEAD_SHA:-$GITHUB_SHA}"
           python3 "$GITHUB_WORKSPACE/tools/make_manifest.py" --check "$build/manifest.json"
           out="$GITHUB_WORKSPACE/manifest-out"
           mkdir -p "$out"
