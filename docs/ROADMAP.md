@@ -14,6 +14,18 @@ Use the live PR list to confirm ownership. Before editing a shared file, check a
 | VB-04 | Open | docs/bench/mcu.md | Compare Pico and Pico 2 with W variants and ESP32 family. Record console type, reset and reconnect |
 | VB-05 | Done (design) · Victorious · [#3](https://github.com/Victorious93/VictorBridge/pull/3) | docs/provisioning.md | [Local provisioning design](provisioning.md) merged; implementation and physical verification pending |
 | VB-06 | Done (built, CI) · Victorious · [#5](https://github.com/Victorious93/VictorBridge/pull/5) | firmware/s3/ (VB1 status component), build-s3.sh, host tests, docs/ROADMAP.md | S3 firmware answers VB1 status; Linux tests and S3 build passed in CI. Bench checks pending: DHCP, DNS, reconnect, secret-free logging and a real serial status run |
+| VB-07 | In progress · Victorious | catalog/ (boards, schema, projects), tools/check_catalog.py, tests, CI workflow, docs/ROADMAP.md | Catalog layout: a folder per ESP32 and Pi/Pico board model, project entry schema, checker in CI |
+| VB-08 | Open | catalog/projects/ | First catalog entries: VB1 status firmware, MicroPython, VictorModem, pyra-claw, BakerPi, VictorLinux Pi edition, Raspberry Pi OS |
+| VB-09 | Open | build scripts, catalog/projects/ | Firmware builds on PC/CI that output files, flash offsets and SHA-256 per entry |
+| VB-10 | Open | docs/ (Android Manager design) | Android Manager design: catalog browser, board detection, flash plan, confirmations |
+| VB-11 | Open | Android Manager (later) | Android USB-serial drivers and esptool-protocol flashing over OTG for the ESP32 family |
+| VB-12 | Open | Android Manager (later) | Pico UF2 copy and Pi SD-card writing from the phone; rpiboot later |
+| VB-13 | Open | firmware, host tools (later) | OTA updates: ESP32 two-slot signed updates, Pi updates over SSH, with pairing |
+| VB-14 | Open | PC helper (later) | PC helper that builds, stores and serves catalog firmware to the phone |
+| VB-15 | Open | optional AI tool layer (later) | Optional AI tool layer, read-only tools first; any flash needs owner confirmation |
+| VB-16 | Open | catalog/projects/ | Outdoor Wi-Fi reach recipe (Pi or ESP32 repeater) as a catalog entry |
+
+Catalog plan (VB-07 to VB-16): the phone is the main controller. The PC is an optional helper. Other fleet repos stay separate and join as catalog entries or optional add-ons.
 
 ## Shared contract
 
