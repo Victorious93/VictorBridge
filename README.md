@@ -1,1 +1,30 @@
 # VictorBridge
+
+One Linux command for inspecting a Raspberry Pi or a connected microcontroller. This first prototype reports board identity and link status. It does not change network settings.
+
+## Try it
+
+On Raspberry Pi OS or Ubuntu with Python 3, run from this checkout:
+
+```sh
+python3 victorbridge.py status
+python3 -m unittest -v
+```
+
+For an ESP32 or Pico, install the [MicroPython firmware for the exact board](https://micropython.org/download/). Back up existing files and firmware first. Run victorbridge.py on the board as main.py. Close the editor's serial monitor and use the actual Linux serial port:
+
+```sh
+python3 victorbridge.py status --serial /dev/ttyACM0
+```
+
+UART bridge boards often appear as /dev/ttyUSB0. Use a data cable and a trusted local serial connection. Opening a port may reset the board. Ctrl-C in a serial console stops the MicroPython loop. The serial console can expose a REPL, so keep it private.
+
+The host sends `VB1 status` at 115200 baud. The reply begins with `VB1 ` followed by one JSON object. Each links entry contains interface name, state and wireless flag (null when unknown). Linux reports kernel operational state. MicroPython reports station connectivity and leaves the existing connection alone. Neither proves internet access.
+
+## S3 USB networking experiment
+
+This separate ESP-IDF build replaces MicroPython if flashed. Run `bash build-s3.sh` in an activated ESP-IDF 5.5.2 environment with Git and internet access. The script checks out [Espressif's wireless NIC example](https://github.com/espressif/esp-iot-bridge/tree/32c8d80bdbb4e8699269086775d8358c80f574cc/examples/wireless_nic) at a fixed revision into a fresh .build directory and checks the generated configuration before compilation. Component dependencies resolve at build time.
+
+Build only. The target is a native USB network interface with IPv4 NAT over a 2.4 GHz station. Use a board with separate UART and native USB ports for bench testing. Web provisioning and SoftAP are disabled. No VictorBridge credential provisioning yet. Use an isolated test board without saved credentials. Upstream Wi-Fi helpers can log secrets at info level. Keep logging restricted and never publish raw logs.
+
+See [ROADMAP.md](ROADMAP.md) for board targets and acceptance tests.
