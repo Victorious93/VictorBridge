@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")"
+root=$PWD
 command -v idf.py >/dev/null || { echo 'Activate ESP-IDF first' >&2; exit 1; }
 rev=32c8d80bdbb4e8699269086775d8358c80f574cc
 mkdir -p .build
@@ -33,6 +34,13 @@ cat >> sdkconfig.defaults.esp32s3 <<'CFG'
 # VictorBridge: map legacy TinyUSB USB network settings to esp_tinyusb 3.x.
 CONFIG_TINYUSB_NET_MODE_NCM=y
 CFG
+# VB-06: add the VictorBridge VB1 status component to the upstream example.
+# It answers "VB1 status" on the serial console. WHOLE_ARCHIVE and the
+# --wrap=app_main link option in the component make it start after app_main.
+mkdir -p components
+cp -R "$root/firmware/s3/components/vb_status" components/
+grep -q 'vb_status' main/CMakeLists.txt || sed -i 's|^idf_component_register(SRC_DIRS "."|idf_component_register(SRCS "app_main.c" REQUIRES vb_status|' main/CMakeLists.txt
+grep -q 'REQUIRES vb_status' main/CMakeLists.txt || { echo 'Could not add vb_status to main' >&2; exit 1; }
 idf.py set-target esp32s3
 for key in BRIDGE_EXTERNAL_NETIF_STATION BRIDGE_DATA_FORWARDING_NETIF_USB LWIP_IPV4_NAPT LOG_DEFAULT_LEVEL_WARN; do
     grep -qx "CONFIG_$key=y" sdkconfig || { echo "Missing $key" >&2; exit 1; }
@@ -45,6 +53,8 @@ if ! grep -qx 'CONFIG_TINYUSB_NET_ENABLED=y' sdkconfig; then
 fi
 if grep -Eq '^CONFIG_(APP_BRIDGE_USE_WEB_SERVER|BRIDGE_DATA_FORWARDING_NETIF_SOFTAP)=y' sdkconfig; then exit 1; fi
 idf.py build
+# Confirm the status component was compiled into this build.
+test -f build/esp-idf/vb_status/libvb_status.a || { echo 'vb_status component was not built' >&2; exit 1; }
 echo "Resolved component versions:"
 if [ -f dependencies.lock ]; then
     grep -E '^  [A-Za-z0-9_/.-]+:$|^    version:' dependencies.lock || true
