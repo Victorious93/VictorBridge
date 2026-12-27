@@ -24,12 +24,14 @@ CONFIG_LOG_DEFAULT_LEVEL_WARN=y
 CONFIG_LOG_MAXIMUM_EQUALS_DEFAULT=y
 CFG
 # esp_tinyusb 3.x dropped CONFIG_TINYUSB_NET_ENABLED and CONFIG_TINYUSB_NET_ECM.
-# Map the old "USB network on, ECM" settings to the TINYUSB_NET_MODE choice.
-# This goes last so it wins over the upstream NCM line for 3.x.
+# Map the old "USB network on" setting to the TINYUSB_NET_MODE choice.
+# esp_tinyusb 3.0.1 builds its network wrapper (tinyusb_net.c) only for NCM,
+# and the bridge USB driver uses that wrapper, so select NCM. ECM/RNDIS fails
+# to link with undefined tinyusb_net_init and tud_network_recv_cb.
 cat >> sdkconfig.defaults.esp32s3 <<'CFG'
 
 # VictorBridge: map legacy TinyUSB USB network settings to esp_tinyusb 3.x.
-CONFIG_TINYUSB_NET_MODE_ECM_RNDIS=y
+CONFIG_TINYUSB_NET_MODE_NCM=y
 CFG
 idf.py set-target esp32s3
 for key in BRIDGE_EXTERNAL_NETIF_STATION BRIDGE_DATA_FORWARDING_NETIF_USB LWIP_IPV4_NAPT LOG_DEFAULT_LEVEL_WARN; do
@@ -38,8 +40,8 @@ done
 # USB network interface: accept the legacy flag on esp_tinyusb 2.x, otherwise
 # require the 3.x ECM/RNDIS mode and refuse a disabled network driver.
 if ! grep -qx 'CONFIG_TINYUSB_NET_ENABLED=y' sdkconfig; then
-    grep -qx 'CONFIG_TINYUSB_NET_MODE_ECM_RNDIS=y' sdkconfig || { echo 'Missing TINYUSB_NET_ENABLED or TINYUSB_NET_MODE_ECM_RNDIS' >&2; exit 1; }
-    if grep -Eq '^CONFIG_TINYUSB_NET_MODE_(NONE|NCM)=y' sdkconfig; then echo 'USB network mode is not ECM/RNDIS' >&2; exit 1; fi
+    grep -qx 'CONFIG_TINYUSB_NET_MODE_NCM=y' sdkconfig || { echo 'Missing TINYUSB_NET_ENABLED or TINYUSB_NET_MODE_NCM' >&2; exit 1; }
+    if grep -Eq '^CONFIG_TINYUSB_NET_MODE_(NONE|ECM_RNDIS)=y' sdkconfig; then echo 'USB network mode is not NCM' >&2; exit 1; fi
 fi
 if grep -Eq '^CONFIG_(APP_BRIDGE_USE_WEB_SERVER|BRIDGE_DATA_FORWARDING_NETIF_SOFTAP)=y' sdkconfig; then exit 1; fi
 idf.py build
