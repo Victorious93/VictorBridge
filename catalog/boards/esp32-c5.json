@@ -1,0 +1,13 @@
+{
+  "id": "esp32-c5",
+  "name": "ESP32-C5",
+  "family": "esp32",
+  "chip": "ESP32-C5",
+  "usb": "native usb or usb-serial",
+  "flash_methods": [
+    "otg-serial",
+    "pc-esptool",
+    "ota"
+  ],
+  "notes": "The chip has native USB Serial/JTAG. Check the board to see which port goes where."
+}

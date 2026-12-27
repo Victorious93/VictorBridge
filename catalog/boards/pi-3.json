@@ -1,0 +1,12 @@
+{
+  "id": "pi-3",
+  "name": "Raspberry Pi 3",
+  "family": "raspberry-pi",
+  "chip": null,
+  "usb": null,
+  "flash_methods": [
+    "sd-image",
+    "ota"
+  ],
+  "notes": "Boots from a microSD card. Chip and USB details differ by model (3B, 3B+, 3A+), so they are left null."
+}

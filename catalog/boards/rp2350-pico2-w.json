@@ -1,0 +1,11 @@
+{
+  "id": "rp2350-pico2-w",
+  "name": "Raspberry Pi Pico 2 W",
+  "family": "rp2",
+  "chip": "RP2350",
+  "usb": "native usb",
+  "flash_methods": [
+    "uf2"
+  ],
+  "notes": "Same UF2 copy as the Pico. Has onboard Wi-Fi."
+}

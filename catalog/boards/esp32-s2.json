@@ -1,0 +1,13 @@
+{
+  "id": "esp32-s2",
+  "name": "ESP32-S2",
+  "family": "esp32",
+  "chip": "ESP32-S2",
+  "usb": "native usb or usb-serial",
+  "flash_methods": [
+    "otg-serial",
+    "pc-esptool",
+    "ota"
+  ],
+  "notes": "The chip has native USB OTG. The ROM bootloader can take serial or DFU downloads over it. Many boards also have a USB-to-UART bridge."
+}

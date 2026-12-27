@@ -1,0 +1,12 @@
+{
+  "id": "pi-zero-w",
+  "name": "Raspberry Pi Zero W",
+  "family": "raspberry-pi",
+  "chip": "BCM2835",
+  "usb": "native usb",
+  "flash_methods": [
+    "sd-image",
+    "ota"
+  ],
+  "notes": "Boots from a microSD card. The USB data port can act as a USB device. Has onboard Wi-Fi."
+}

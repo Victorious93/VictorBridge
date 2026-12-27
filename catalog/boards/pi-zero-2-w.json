@@ -1,0 +1,12 @@
+{
+  "id": "pi-zero-2-w",
+  "name": "Raspberry Pi Zero 2 W",
+  "family": "raspberry-pi",
+  "chip": "RP3A0",
+  "usb": "native usb",
+  "flash_methods": [
+    "sd-image",
+    "ota"
+  ],
+  "notes": "Boots from a microSD card. The USB data port can act as a USB device. Has onboard Wi-Fi."
+}

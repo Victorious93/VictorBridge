@@ -1,0 +1,11 @@
+{
+  "id": "rp2040-pico-w",
+  "name": "Raspberry Pi Pico W",
+  "family": "rp2",
+  "chip": "RP2040",
+  "usb": "native usb",
+  "flash_methods": [
+    "uf2"
+  ],
+  "notes": "Same UF2 copy as the Pico. Has onboard Wi-Fi."
+}

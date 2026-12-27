@@ -1,0 +1,11 @@
+{
+  "id": "rp2040-pico",
+  "name": "Raspberry Pi Pico",
+  "family": "rp2",
+  "chip": "RP2040",
+  "usb": "native usb",
+  "flash_methods": [
+    "uf2"
+  ],
+  "notes": "Hold BOOTSEL while plugging in USB to show a drive, then copy a UF2 file to it. No onboard radio."
+}

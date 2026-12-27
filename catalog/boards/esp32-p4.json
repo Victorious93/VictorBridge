@@ -1,0 +1,13 @@
+{
+  "id": "esp32-p4",
+  "name": "ESP32-P4",
+  "family": "esp32",
+  "chip": "ESP32-P4",
+  "usb": "native usb or usb-serial",
+  "flash_methods": [
+    "otg-serial",
+    "pc-esptool",
+    "ota"
+  ],
+  "notes": "The chip has native USB Serial/JTAG and USB OTG. It has no built-in radio."
+}
