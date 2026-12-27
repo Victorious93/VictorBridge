@@ -1,0 +1,32 @@
+{
+  "id": "bakerpi-installer-pi-zero",
+  "name": "BakerPi with BakerPi-Installer on a Raspberry Pi Zero 1.3",
+  "source": {
+    "repo": "Victorious93/BakerPi-Installer",
+    "ref": "19b0451956ea7a5f00597afe80a4c08f421732f3"
+  },
+  "boards": [
+    "pi-zero"
+  ],
+  "runtime": "raspberry-pi-os",
+  "build": {
+    "where": "none",
+    "steps": [
+      "Write the BakerPi image (P4wnP1 A.L.O.A. fork) or Raspberry Pi OS Lite to a microSD card.",
+      "Run BakerPi-Installer on a PC or on the Pi to install tools over USB OTG or SSH."
+    ]
+  },
+  "artifacts": [],
+  "flash_methods": [
+    "sd-image"
+  ],
+  "setup_contract": "none",
+  "status": {
+    "implemented": true,
+    "built": false,
+    "ci_tested": false,
+    "physically_verified": false
+  },
+  "credentials_needed": true,
+  "notes": "BakerPi-Installer is a host-side installer for BakerPi on the Raspberry Pi Zero 1.3. Its README marks several features, including the ESP32 tools and device targeting, as untested on real hardware. No CI run was found for this commit, so ci_tested is false. The SSH mode needs the Pi login, entered by the owner and never stored here. Where to download the BakerPi image was not checked."
+}

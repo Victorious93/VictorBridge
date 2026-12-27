@@ -1,0 +1,33 @@
+{
+  "id": "victormodem-pi5-hub",
+  "name": "VictorModem hub on a Raspberry Pi 5 (5G build)",
+  "source": {
+    "repo": "Victorious93/victormodem",
+    "ref": "3a441a3586a8a5f7fbb484b8afe7865b368a860a",
+    "path": "hub"
+  },
+  "boards": [
+    "pi-5"
+  ],
+  "runtime": "raspberry-pi-os",
+  "build": {
+    "where": "none",
+    "steps": [
+      "Write a Raspberry Pi OS image to a microSD card.",
+      "Install the hub with hub/deploy/install.sh (Python 3.11+, FastAPI)."
+    ]
+  },
+  "artifacts": [],
+  "flash_methods": [
+    "sd-image"
+  ],
+  "setup_contract": "none",
+  "status": {
+    "implemented": true,
+    "built": false,
+    "ci_tested": true,
+    "physically_verified": false
+  },
+  "credentials_needed": true,
+  "notes": "The VictorModem README describes the 5G build as a Raspberry Pi 5 hub with a SIM8262A modem and an ESP32-S3 bridge. Hub tests passed in the repo CI on this commit. Hardware behavior is unverified. The hub needs an API token, created by its installer; never stored here."
+}

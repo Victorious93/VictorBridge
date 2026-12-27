@@ -10,6 +10,7 @@ See the [contributor roadmap](docs/ROADMAP.md) for ownership, file boundaries an
 - VB-06, Victorious, [#5](https://github.com/Victorious93/VictorBridge/pull/5) — S3 native firmware answers VB1 status. Built and CI-tested. Bench checks pending.
 - VB-07 to VB-16 catalog plan added; VB-07 catalog layout done in CI ([#8](https://github.com/Victorious93/VictorBridge/pull/8), Victorious). The phone is the main controller, the PC is an optional helper, and other fleet repos stay separate and join as catalog entries or optional add-ons. See the [contributor roadmap](docs/ROADMAP.md).
 - VB-17, Victorious, [#10](https://github.com/Victorious93/VictorBridge/pull/10) — VictorCloud catalog entry: Pi home cloud from the separate VictorCloud repo. Done in CI. Design only; nothing built or tested on hardware.
+- VB-08, Victorious — first catalog entries: MicroPython, VictorModem, pyra-claw, BakerPi, VictorLinux Pi edition and Raspberry Pi OS. In progress.
 
 ## First milestone — shared status
 

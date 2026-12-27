@@ -1,0 +1,33 @@
+{
+  "id": "pyra-claw-pi5-hub",
+  "name": "Pyra Claw hub on a Raspberry Pi 5",
+  "source": {
+    "repo": "Victorious93/pyra-claw",
+    "ref": "e6436ac34e229242fe513b386ea8ee7d2372bf01",
+    "path": "hub"
+  },
+  "boards": [
+    "pi-5"
+  ],
+  "runtime": "raspberry-pi-os",
+  "build": {
+    "where": "none",
+    "steps": [
+      "Write a Raspberry Pi OS (Bookworm) image to a microSD card.",
+      "Install the hub with hub/install.sh."
+    ]
+  },
+  "artifacts": [],
+  "flash_methods": [
+    "sd-image"
+  ],
+  "setup_contract": "none",
+  "status": {
+    "implemented": true,
+    "built": false,
+    "ci_tested": true,
+    "physically_verified": false
+  },
+  "credentials_needed": true,
+  "notes": "The Pyra Claw README describes a Raspberry Pi 5 + ESP32 command hub and says it is untested on real hardware. Hub tests passed in the repo CI on this commit. Setup creates hub and node credentials; never stored here. The ESP32 wake node is in pyra-claw-esp32-wake."
+}

@@ -1,0 +1,39 @@
+{
+  "id": "micropython-esp32",
+  "name": "MicroPython for the ESP32 family",
+  "source": {
+    "repo": "micropython/micropython",
+    "ref": "0fd6c573ea815774668bbb16b8e197c8822368b2"
+  },
+  "boards": [
+    "esp32",
+    "esp32-s2",
+    "esp32-s3",
+    "esp32-c2",
+    "esp32-c3",
+    "esp32-c5",
+    "esp32-c6",
+    "esp32-h2",
+    "esp32-p4"
+  ],
+  "runtime": "micropython",
+  "build": {
+    "where": "none",
+    "steps": [
+      "Download the firmware for the exact board from the official MicroPython download pages (see notes). Nothing is built in this repo."
+    ]
+  },
+  "artifacts": [],
+  "flash_methods": [
+    "pc-esptool"
+  ],
+  "setup_contract": "none",
+  "status": {
+    "implemented": false,
+    "built": false,
+    "ci_tested": false,
+    "physically_verified": false
+  },
+  "credentials_needed": false,
+  "notes": "Upstream release v1.29.0. Official pages checked on Dec 27, 2026: https://micropython.org/download/ESP32_GENERIC/ , https://micropython.org/download/ESP32_GENERIC_S2/ , https://micropython.org/download/ESP32_GENERIC_S3/ , https://micropython.org/download/ESP32_GENERIC_C2/ , https://micropython.org/download/ESP32_GENERIC_C3/ , https://micropython.org/download/ESP32_GENERIC_C5/ , https://micropython.org/download/ESP32_GENERIC_C6/ , https://micropython.org/download/ESP32_GENERIC_H2/ , https://micropython.org/download/ESP32_GENERIC_P4/ . Pick the file for the exact board and chip variant. No artifacts are stored here. VictorBridge runs victorbridge.py on MicroPython boards. Not flashed or tested on a board by VictorBridge. Phone flashing over OTG is planned in VB-11 and is not listed until it is tested."
+}

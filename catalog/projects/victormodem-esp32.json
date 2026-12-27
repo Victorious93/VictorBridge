@@ -1,0 +1,34 @@
+{
+  "id": "victormodem-esp32",
+  "name": "VictorModem firmware for ESP32-S3 and the LilyGO T-SIM7600 (ESP32)",
+  "source": {
+    "repo": "Victorious93/victormodem",
+    "ref": "3a441a3586a8a5f7fbb484b8afe7865b368a860a"
+  },
+  "boards": [
+    "esp32-s3",
+    "esp32"
+  ],
+  "runtime": "arduino",
+  "build": {
+    "where": "pc-or-ci",
+    "steps": [
+      "Install PlatformIO.",
+      "Run: pio run (builds esp32s3_bridge5g, esp32s3_direct4g and tsim7600_4g).",
+      "Artifact names and offsets are added in VB-09."
+    ]
+  },
+  "artifacts": [],
+  "flash_methods": [
+    "pc-esptool"
+  ],
+  "setup_contract": "fleet-v1",
+  "status": {
+    "implemented": true,
+    "built": true,
+    "ci_tested": true,
+    "physically_verified": false
+  },
+  "credentials_needed": true,
+  "notes": "platformio.ini has two ESP32-S3 builds (esp32-s3-devkitc-1) and one classic ESP32 build (esp32dev) for the LilyGO T-SIM7600G-H board. The repo says it is an early scaffold and hardware behavior is unverified. Its CI on this commit passed the PlatformIO firmware build for all envs, the Pi hub tests, the provisioning tests and the Android debug build. Setup uses fleet USB provisioning contract v1 and asks for an API token, Wi-Fi AP password and BLE PIN, entered on the device and never stored here. The 5G build also uses a Raspberry Pi 5 hub; see victormodem-pi5-hub."
+}
