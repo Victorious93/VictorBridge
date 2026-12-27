@@ -1,0 +1,33 @@
+{
+  "id": "victorcloud-pi",
+  "name": "VictorCloud home cloud on a Raspberry Pi with an external or SATA drive",
+  "source": {
+    "repo": "Victorious93/VictorCloud",
+    "ref": "84c8317c0fcb12dcf3765a474a36c7cca450cf8f"
+  },
+  "boards": [
+    "pi-4",
+    "pi-5"
+  ],
+  "runtime": "raspberry-pi-os",
+  "build": {
+    "where": "none",
+    "steps": [
+      "Write a Raspberry Pi OS image to a microSD card.",
+      "A VictorCloud Pi setup script is planned later (VC-02 in the VictorCloud repo)."
+    ]
+  },
+  "artifacts": [],
+  "flash_methods": [
+    "sd-image"
+  ],
+  "setup_contract": "none",
+  "status": {
+    "implemented": false,
+    "built": false,
+    "ci_tested": false,
+    "physically_verified": false
+  },
+  "credentials_needed": true,
+  "notes": "Design only in the separate VictorCloud repo. Nothing is built or tested on hardware. The Pi shares a USB 3 drive (USB-SATA adapter or external HDD or SSD) over SMB and SFTP on the home network for VictorLinux. Setup asks for a share login, entered on the device and never stored here. A Pi Zero 2 W is not listed because it would be slow for this job."
+}

@@ -24,7 +24,7 @@ Use the live PR list to confirm ownership. Before editing a shared file, check a
 | VB-14 | Open | PC helper (later) | PC helper that builds, stores and serves catalog firmware to the phone. Optional link to the separate repo [Victorious93/victorious-flash](https://github.com/Victorious93/victorious-flash) for writing Raspberry Pi SD cards; victorious-flash can read the catalog to offer Pi images. A link, not a merge |
 | VB-15 | Open | optional AI tool layer (later) | Optional AI tool layer, read-only tools first; any flash needs owner confirmation |
 | VB-16 | Open | catalog/projects/ | Outdoor Wi-Fi reach recipe (Pi or ESP32 repeater) as a catalog entry |
-
+| VB-17 | In progress (draft) · Victorious | catalog/projects/victorcloud-pi.json, docs/ROADMAP.md, ROADMAP.md, README.md | VictorCloud catalog entry: Pi home cloud from the separate VictorCloud repo |
 Catalog plan (VB-07 to VB-16): the phone is the main controller. The PC is an optional helper. Other fleet repos stay separate and join as catalog entries or optional add-ons.
 
 ## Shared contract

@@ -35,6 +35,6 @@ Build only. The target is a native USB network interface with IPv4 NAT over a 2.
 
 ## Board catalog
 
-The [catalog](catalog/README.md) lists board models and projects. It has one file per ESP32, Pico and Raspberry Pi model in `catalog/boards/`, and project entries in `catalog/projects/`, starting with the VB1 status firmware for the ESP32-S3. `python3 tools/check_catalog.py` checks the files, and CI runs it too. The catalog only describes boards and projects. It does not flash anything.
+The [catalog](catalog/README.md) lists board models and projects. It has one file per ESP32, Pico and Raspberry Pi model in `catalog/boards/`, and project entries in `catalog/projects/`, starting with the VB1 status firmware for the ESP32-S3 and the [VictorCloud](https://github.com/Victorious93/VictorCloud) home cloud entry for the Raspberry Pi 4 and Pi 5. `python3 tools/check_catalog.py` checks the files, and CI runs it too. The catalog only describes boards and projects. It does not flash anything.
 
 See [ROADMAP.md](ROADMAP.md) for board targets and acceptance tests.
