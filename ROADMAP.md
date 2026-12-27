@@ -1,5 +1,13 @@
 # VictorBridge roadmap
 
+## Active development
+
+See the [contributor roadmap](docs/ROADMAP.md) for ownership, file boundaries and parallel tasks. Check [open PRs](https://github.com/Victorious93/VictorBridge/pulls) before starting work.
+
+- Baseline on main at e547aa8 — Linux and MicroPython status, serial transport and experimental S3 build script.
+- VB-01, Codex, branch `codex/vb1-capabilities` — host wireless detection and serial validation. Nine local tests passed. Board verification pending. [Find the PR and current merge state](https://github.com/Victorious93/VictorBridge/pulls?q=is%3Apr+head%3Acodex%2Fvb1-capabilities).
+- Next independent priorities — S3 build verification, Pi and Pico bench reports, local provisioning design. No board has been certified.
+
 ## First milestone — shared status
 
 All entries are targets awaiting board validation. Keep one protocol across runtimes and select features by detected interfaces.
