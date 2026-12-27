@@ -11,11 +11,11 @@
   ],
   "runtime": "esp-idf",
   "build": {
-    "where": "pc",
+    "where": "pc-or-ci",
     "steps": [
       "Activate ESP-IDF 5.5.2 (Git and internet access are needed).",
       "Run: bash build-s3.sh",
-      "The build output is written under .build/. Artifact names and offsets are added in VB-09."
+      "The build output is written under .build/. CI also writes manifest.json with flash offsets, sizes and SHA-256 values (VB-09)."
     ]
   },
   "artifacts": [],
@@ -30,5 +30,5 @@
     "physically_verified": false
   },
   "credentials_needed": false,
-  "notes": "Built and CI-tested only (VB-06). Not flashed or tested on a board yet. Bench checks are listed in firmware/s3/README.md. Phone flashing over OTG is planned in VB-11 and is not listed until it is tested."
+  "notes": "Built and CI-tested only (VB-06). Not flashed or tested on a board yet. Bench checks are listed in firmware/s3/README.md. Phone flashing over OTG is planned in VB-11 and is not listed until it is tested. CI-built artifacts (VB-09): the s3 job uploads the bootloader, partition table and app .bin files with manifest.json as the Actions artifact vb1-status-s3-firmware. The manifest lists each file with its flash offset from flasher_args.json, size and SHA-256; see docs/manifest.md. The artifacts list here stays empty because checksums change with every build."
 }

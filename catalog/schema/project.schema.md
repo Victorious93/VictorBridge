@@ -10,7 +10,7 @@ Each file in `catalog/projects/` is one project. The file name must be `<id>.jso
 | `boards` | list of strings | One or more board ids from `catalog/boards/`. No duplicates. |
 | `runtime` | string | For example `esp-idf`, `micropython`, `raspberry-pi-os`. |
 | `build` | object | `where`: `pc`, `ci`, `pc-or-ci`, `phone` or `none`. `steps`: list of plain build steps (may be empty). |
-| `artifacts` | list of objects | May be empty until VB-09. Each item: `file` (relative path), `offset` (null, nonnegative integer, or hex string like `0x10000`), `sha256` (null or 64 lowercase hex characters). |
+| `artifacts` | list of objects | May be empty. Each item: `file` (relative path), `offset` (null, nonnegative integer, or hex string like `0x10000`), `sha256` (null or 64 lowercase hex characters), optional `size` (positive integer, bytes). These match the items in the CI firmware manifest; see [docs/manifest.md](../../docs/manifest.md). Checksums change with every build, so entries may leave this list empty and point to the CI artifact instead. |
 | `flash_methods` | list of strings | One or more of `otg-serial`, `pc-esptool`, `uf2`, `sd-image`, `rpiboot`, `ota`. Each must be allowed by every listed board. |
 | `setup_contract` | string | `vb1`, `fleet-v1` or `none`. |
 | `status` | object | `implemented`, `built`, `ci_tested`, `physically_verified`: each true or false. Optional `bench_note` string. If `physically_verified` is true, `bench_note` must say what was tested. |

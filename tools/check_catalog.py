@@ -213,6 +213,13 @@ def check_project(obj, stem, where, rep, boards):
                 sha = a.get("sha256")
                 if sha is not None and not (isinstance(sha, str) and SHA_RE.match(sha)):
                     rep.error(where, f"{aw}.sha256 must be null or 64 lowercase hex characters")
+                if "size" in a:
+                    size = a["size"]
+                    if not (isinstance(size, int) and not isinstance(size, bool) and size > 0):
+                        rep.error(where, f"{aw}.size must be a positive integer")
+                for k in a:
+                    if k not in ("file", "offset", "sha256", "size"):
+                        rep.warn(where, f"unknown field '{aw}.{k}'")
 
     if "flash_methods" in obj:
         fm = check_str_list(obj["flash_methods"], where, "flash_methods", rep, allow_empty=False)
