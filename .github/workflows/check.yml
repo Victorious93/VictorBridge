@@ -23,3 +23,30 @@ jobs:
         run: |
           source /opt/esp/idf/export.sh
           bash build-s3.sh
+      - shell: bash
+        env:
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          args=$(find .build -path '*/build/flasher_args.json' | sort | tail -1)
+          test -n "$args" || { echo 'flasher_args.json not found'; exit 1; }
+          build=$(dirname "$args")
+          python3 "$GITHUB_WORKSPACE/tools/make_manifest.py" "$build" --project vb1-status-s3 --commit "${PR_HEAD_SHA:-$GITHUB_SHA}"
+          python3 "$GITHUB_WORKSPACE/tools/make_manifest.py" --check "$build/manifest.json"
+          out="$GITHUB_WORKSPACE/manifest-out"
+          mkdir -p "$out"
+          python3 - "$build" "$out" <<'PYEOF'
+          import json, os, shutil, sys
+          build, out = sys.argv[1], sys.argv[2]
+          m = json.load(open(os.path.join(build, "manifest.json")))
+          for a in m["artifacts"]:
+              dst = os.path.join(out, a["file"])
+              os.makedirs(os.path.dirname(dst), exist_ok=True)
+              shutil.copy2(os.path.join(build, a["file"]), dst)
+          shutil.copy2(os.path.join(build, "manifest.json"), os.path.join(out, "manifest.json"))
+          PYEOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vb1-status-s3-firmware
+          path: manifest-out/
+          if-no-files-found: error
+          retention-days: 14
