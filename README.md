@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo/victorbridge-logo.jpg" alt="VictorBridge logo" width="320"></p>
+
 # VictorBridge
 
 One Linux command for inspecting a Raspberry Pi or a connected microcontroller. This first prototype reports board identity and link status. It does not change network settings.
