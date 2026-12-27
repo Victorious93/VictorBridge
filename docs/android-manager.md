@@ -1,6 +1,6 @@
 # VictorBridge Android Manager design (VB-10)
 
-Status: design only. No app code exists yet. Nothing here is built or tested on a phone or board. [Certain]
+Status: design only. No app code exists yet. The five open questions were decided on Dec 27, 2026 (see section 16). Nothing here is built or tested on a phone or board. [Certain]
 
 Later tasks depend on this design: VB-11 (ESP32 flashing over OTG), VB-12 (Pico UF2 and Pi SD cards), VB-13 (OTA updates), VB-14 (PC helper), VB-15 (optional AI layer) and VB-16 (outdoor Wi-Fi recipe as a catalog entry).
 
@@ -65,6 +65,8 @@ Non-goals:
 ### 3.4 Flash confirm, progress and verify
 
 - Before writing, the app shows: board, project, firmware source and commit, each file with its offset, size and SHA-256 from the VB-09 manifest, and whether the flash will be erased.
+- Before writing, the app offers a backup of the current flash. The owner can make the backup or skip it.
+- Normal flashing writes only the files listed in the manifest. A full chip erase is a separate action, behind an extra warning and its own confirm.
 - The owner must tap **Confirm flash**. There is no default "yes".
 - Progress shows per file: download or copy, check, write, verify.
 - After writing, the app verifies (see section 7) and shows pass or fail in plain words.
@@ -94,7 +96,7 @@ Non-goals:
 
 ### 3.8 Settings
 
-- Catalog source: bundled snapshot, or a pinned commit from GitHub.
+- Catalog source: bundled snapshot by default. The optional GitHub catalog fetch is off by default, and the owner can turn it on here.
 - PC helper address (optional).
 - Theme: dark neon only.
 - Clear saved Wi-Fi details.
@@ -180,7 +182,7 @@ The catalog board files list `usb` as `native usb`, `usb-serial`, `native usb or
 ## 5. Catalog sync
 
 - **Bundled snapshot:** the app ships with a copy of `catalog/` from a known commit. It works offline.
-- **Optional fetch:** the owner can fetch the catalog from GitHub, pinned to a commit SHA, never to a moving branch name. The app records the SHA it uses.
+- **Optional fetch:** off by default. The owner can turn it on in Settings to fetch the catalog from GitHub, pinned to a commit SHA, never to a moving branch name. The app records the SHA it uses.
 - The app checks fetched files with the same rules as `tools/check_catalog.py`: known board ids, allowed flash methods, no secret-looking keys, and valid SHA-256 values.
 - If a fetch fails or a file is invalid, the app keeps the last good catalog.
 - Firmware files are checked against the VB-09 manifest SHA-256 values before use.
@@ -213,8 +215,8 @@ For `otg-serial`:
 - **Never auto-flash.** Plugging in a board never starts a write.
 - **Checksum verify** before writing (file matches manifest) and after writing (flash contents match the file).
 - After writing, the app reads back the flash and compares MD5 or SHA-256 where the bootloader supports it. If read-back is not possible, it says "written, not verified". [Likely]
-- **Erase warning:** a full chip erase deletes everything on the board, including saved settings. The app warns and asks for a separate confirm before an erase.
-- **Backup:** where practical, the app reads the current flash and saves a backup file on the phone before writing, so the owner can restore it. Backups can hold saved Wi-Fi details, so they stay on the phone and are never uploaded. Reading a full flash can be slow. [Likely]
+- **Erase warning:** normal flashing writes only the files in the manifest and does not erase the whole chip. A full chip erase is offered as a separate action. It deletes everything on the board, including saved settings, so it sits behind an extra warning and its own confirm.
+- **Backup:** before writing, the app offers to read the current flash and save a backup file on the phone, so the owner can restore it. The owner can skip the backup. Backups can hold saved Wi-Fi details, so they stay on the phone and are never uploaded. Reading a full flash can be slow. [Likely]
 - **Wrong board:** if the detected chip does not match the project, the app refuses to flash.
 - **Power and cable:** warn the owner to keep the phone and board connected until the write ends.
 - Logs never include passwords, serial numbers, MAC addresses or raw provisioning data.
@@ -224,7 +226,7 @@ For `otg-serial`:
 - Uses Android USB host mode. The phone must support USB OTG.
 - No root needed.
 - Android asks the owner for permission to use each USB device. The app asks only when a board is used.
-- Proposed: minimum Android 8.0 (API 26), target the current Android API level at the time of the build. [Guessing] The minimum can change after testing on the owner's phones.
+- Minimum Android 8.0 (API 26), decided on Dec 27, 2026. Target the current Android API level at the time of the build.
 - Network permission only for optional catalog fetch, OTA and the PC helper.
 - Storage: use the Android file picker for UF2 drives, SD cards and backups, so the app does not need broad storage access. [Likely]
 
@@ -272,12 +274,14 @@ All choices are proposals.
 
 ## 14. Where the app code will live
 
-Two options:
+Decision (Dec 27, 2026): the app code lives in an `android/` folder in this repo.
 
-1. **`android/` folder in this repo (recommended).** The app reads the catalog in `catalog/`, so app and catalog changes can land together and be checked by the same CI. One repo is easier to follow for a catalog-driven app.
+The two options that were considered:
+
+1. **`android/` folder in this repo (chosen).** The app reads the catalog in `catalog/`, so app and catalog changes can land together and be checked by the same CI. One repo is easier to follow for a catalog-driven app.
 2. **A separate repo.** Keeps this repo small and lets the app have its own release cycle, but catalog changes would need matching changes in two repos.
 
-This is an open question for the owner (see section 16).
+A separate repo was not chosen.
 
 ## 15. Test plan
 
@@ -304,10 +308,10 @@ This is an open question for the owner (see section 16).
 
 None of these tests have been run. [Certain]
 
-## 16. Open questions
+## 16. Decisions (owner, Dec 27, 2026)
 
-1. Should the Android Manager code live in an `android/` folder in this repo (recommended), or in a separate repo?
-2. What minimum Android version should the app support? The proposal is Android 8.0 (API 26).
-3. Should the app save a backup of the current flash before writing, even when reading the full flash is slow?
-4. Should the app offer a full chip erase, or only write the files in the manifest?
-5. Should the optional GitHub catalog fetch be on or off by default? The proposal is off, so the app stays offline-first.
+1. **Where the app code lives:** in an `android/` folder in VictorBridge.
+2. **Minimum Android version:** Android 8.0 (API 26).
+3. **Backup before writing:** the app offers a backup of the current flash before writing, and the owner can skip it.
+4. **Full chip erase:** a full chip erase is offered, behind an extra warning and its own confirm. Normal flashing writes only the files in the manifest.
+5. **GitHub catalog fetch:** off by default. The owner can turn it on in Settings.
