@@ -7,7 +7,7 @@ See the [contributor roadmap](docs/ROADMAP.md) for ownership, file boundaries an
 - Baseline on main at e547aa8 — Linux and MicroPython status, serial transport and experimental S3 build script.
 - VB-01, Codex, branch `codex/vb1-capabilities` — host wireless detection and serial validation. Nine local tests passed. Board verification pending. [Find the PR and current merge state](https://github.com/Victorious93/VictorBridge/pulls?q=is%3Apr+head%3Acodex%2Fvb1-capabilities).
 - VB-02 S3 build fix [#2](https://github.com/Victorious93/VictorBridge/pull/2) and VB-05 local provisioning design [#3](https://github.com/Victorious93/VictorBridge/pull/3) merged; [Linux and S3 main CI](https://github.com/Victorious93/VictorBridge/actions/runs/52130928205) passed. Provisioning implementation, Pi/Pico bench reports and S3 physical networking remain pending. No board has been certified.
-- VB-06, Victorious, branch victorious/vb06-s3-status — in progress: add VB1 status to the S3 native firmware. Bench checks pending.
+- VB-06, Victorious, [#5](https://github.com/Victorious93/VictorBridge/pull/5) — S3 native firmware answers VB1 status. Built and CI-tested. Bench checks pending.
 
 ## First milestone — shared status
 

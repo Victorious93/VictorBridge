@@ -13,7 +13,7 @@ Use the live PR list to confirm ownership. Before editing a shared file, check a
 | VB-03 | Open | docs/bench/pi.md | Capture Pi Zero v1.3 with and without adapter, Zero 2 W, Pi 4 and 5. Compare with kernel inventory |
 | VB-04 | Open | docs/bench/mcu.md | Compare Pico and Pico 2 with W variants and ESP32 family. Record console type, reset and reconnect |
 | VB-05 | Done (design) · Victorious · [#3](https://github.com/Victorious93/VictorBridge/pull/3) | docs/provisioning.md | [Local provisioning design](provisioning.md) merged; implementation and physical verification pending |
-| VB-06 | In progress · Victorious | firmware/s3/ (VB1 status component), build-s3.sh, host tests, docs/ROADMAP.md | Port status and verify DHCP, DNS, reconnect and secret-free logging on a bench board. Bench checks pending |
+| VB-06 | Done (built, CI) · Victorious · [#5](https://github.com/Victorious93/VictorBridge/pull/5) | firmware/s3/ (VB1 status component), build-s3.sh, host tests, docs/ROADMAP.md | S3 firmware answers VB1 status; Linux tests and S3 build passed in CI. Bench checks pending: DHCP, DNS, reconnect, secret-free logging and a real serial status run |
 
 ## Shared contract
 
