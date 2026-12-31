@@ -71,3 +71,12 @@ To add a new board model, create `catalog/boards/<board-id>.json` with the board
 ## Check
 
 `python3 tools/check_catalog.py` checks every board and project file. It reports missing fields, unknown board ids, flash methods a board does not allow, keys that look like secrets, bad SHA-256 values, and `physically_verified: true` without a bench note. It exits with a nonzero code on errors. CI runs it in the Linux job.
+
+## Pyra Claw hardware downloads
+
+[Setup and first boot](https://github.com/Victorious93/pyra-claw/blob/030307a97f300f9e329bb969de7ae142b489076d/images/README.md) · [SHA256SUMS](https://github.com/Victorious93/pyra-claw/releases/download/hardware-030307a97f300f9e329bb969de7ae142b489076d/SHA256SUMS)
+
+- [pyraclaw-pi5.img.xz](https://github.com/Victorious93/pyra-claw/releases/download/hardware-030307a97f300f9e329bb969de7ae142b489076d/pyraclaw-pi5.img.xz) — Pi 5 ARM64 Bookworm setup image. First boot requires network access and sudo pyraclaw-setup with your trusted private LAN CIDR.
+- [pyraclaw-esp32dev.bin](https://github.com/Victorious93/pyra-claw/releases/download/hardware-030307a97f300f9e329bb969de7ae142b489076d/pyraclaw-esp32dev.bin) — Classic ESP32 Dev Module 4 MB only. Merged factory image overwrites NVS. Provision locally over USB. Do not use on S3 or C3.
+
+Download both files with SHA256SUMS into an empty folder and run `sha256sum -c SHA256SUMS`. Stop on a mismatch. Verify the destination and back up before flashing. Neither target is bench verified.
