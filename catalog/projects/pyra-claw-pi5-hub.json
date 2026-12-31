@@ -21,7 +21,8 @@
     {
       "file": "pyraclaw-pi5.img.xz",
       "offset": null,
-      "sha256": null
+      "sha256": "eda389f4564af8c659ead44f5bdbb106cd0cc0f1afcda44a2da88d5e608795b4",
+      "size": 536493268
     }
   ],
   "flash_methods": [
