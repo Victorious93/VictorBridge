@@ -80,3 +80,9 @@ To add a new board model, create `catalog/boards/<board-id>.json` with the board
 - [pyraclaw-esp32dev.bin](https://github.com/Victorious93/pyra-claw/releases/download/hardware-030307a97f300f9e329bb969de7ae142b489076d/pyraclaw-esp32dev.bin) — Classic ESP32 Dev Module 4 MB only. Merged factory image overwrites NVS. Provision locally over USB. Do not use on S3 or C3.
 
 Download both files with SHA256SUMS into an empty folder and run `sha256sum -c SHA256SUMS`. Stop on a mismatch. Verify the destination and back up before flashing. Neither target is bench verified.
+
+### Checking or updating the pair
+
+Run `python3 tools/pyra_release.py` from the repository root to stream both files and check SHA256SUMS and any pinned hashes and sizes. Allow about 540 MB of traffic. No hardware is accessed. CI runs this check on pull requests that change these entries.
+
+For a new hardware release, run `python3 tools/pyra_release.py --update COMMIT` with the full Pyra Claw release commit. Both downloads must pass before any catalog edits. Review board compatibility and the upstream build results, update the CI status after verification, run `python3 tools/check_catalog.py`, and review the changes before merging. A matching digest cannot confirm hardware operation.
