@@ -3,7 +3,7 @@
   "name": "Pyra Claw hub on a Raspberry Pi 5",
   "source": {
     "repo": "Victorious93/pyra-claw",
-    "ref": "e6436ac34e229242fe513b386ea8ee7d2372bf01",
+    "ref": "030307a97f300f9e329bb969de7ae142b489076d",
     "path": "hub"
   },
   "boards": [
@@ -11,23 +11,29 @@
   ],
   "runtime": "raspberry-pi-os",
   "build": {
-    "where": "none",
+    "where": "pc-or-ci",
     "steps": [
-      "Write a Raspberry Pi OS (Bookworm) image to a microSD card.",
-      "Install the hub with hub/install.sh."
+      "Use a disposable Ubuntu 24.04 runner with sudo and loop devices.",
+      "From the repo root run bash images/pi5.sh."
     ]
   },
-  "artifacts": [],
+  "artifacts": [
+    {
+      "file": "pyraclaw-pi5.img.xz",
+      "offset": null,
+      "sha256": null
+    }
+  ],
   "flash_methods": [
     "sd-image"
   ],
   "setup_contract": "none",
   "status": {
     "implemented": true,
-    "built": false,
+    "built": true,
     "ci_tested": true,
     "physically_verified": false
   },
   "credentials_needed": true,
-  "notes": "The Pyra Claw README describes a Raspberry Pi 5 + ESP32 command hub and says it is untested on real hardware. Hub tests passed in the repo CI on this commit. Setup creates hub and node credentials; never stored here. The ESP32 wake node is in pyra-claw-esp32-wake."
+  "notes": "Pi 5 ARM64 Bookworm setup image. First boot requires network access and sudo pyraclaw-setup with your trusted private LAN CIDR. No bench verification. Check SHA256SUMS from the same release. https://github.com/Victorious93/pyra-claw/releases/download/hardware-030307a97f300f9e329bb969de7ae142b489076d/pyraclaw-pi5.img.xz"
 }

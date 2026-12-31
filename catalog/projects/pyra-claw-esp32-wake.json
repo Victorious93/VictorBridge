@@ -3,7 +3,7 @@
   "name": "Pyra Claw ESP32 wake node firmware",
   "source": {
     "repo": "Victorious93/pyra-claw",
-    "ref": "e6436ac34e229242fe513b386ea8ee7d2372bf01",
+    "ref": "030307a97f300f9e329bb969de7ae142b489076d",
     "path": "firmware/esp32-wake"
   },
   "boards": [
@@ -13,12 +13,17 @@
   "build": {
     "where": "pc-or-ci",
     "steps": [
-      "Install PlatformIO.",
-      "In firmware/esp32-wake run: pio run (env esp32dev).",
-      "Artifact names and offsets are added in VB-09."
+      "Use PlatformIO and esptool 4.8.1.",
+      "From the repo root run bash images/esp32.sh."
     ]
   },
-  "artifacts": [],
+  "artifacts": [
+    {
+      "file": "pyraclaw-esp32dev.bin",
+      "offset": "0x0",
+      "sha256": null
+    }
+  ],
   "flash_methods": [
     "pc-esptool"
   ],
@@ -30,5 +35,5 @@
     "physically_verified": false
   },
   "credentials_needed": true,
-  "notes": "firmware/esp32-wake/platformio.ini builds only env esp32dev (classic ESP32). BakerPi-Installer notes that ESP32-S3 is not supported for this firmware. The repo says it is untested on real hardware. The firmware build passed in the repo CI on this commit. Provisioning uses USB serial fleet contract v1 and asks for Wi-Fi and MQTT logins and tokens, entered on the device and never stored here."
+  "notes": "Classic ESP32 Dev Module 4 MB only. Merged factory image overwrites NVS. Provision locally over USB. Do not use on S3 or C3. No bench verification. Check SHA256SUMS from the same release. https://github.com/Victorious93/pyra-claw/releases/download/hardware-030307a97f300f9e329bb969de7ae142b489076d/pyraclaw-esp32dev.bin"
 }
