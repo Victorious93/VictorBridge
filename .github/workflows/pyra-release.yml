@@ -1,0 +1,20 @@
+name: Pyra Claw downloads
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - catalog/projects/pyra-claw-*.json
+      - catalog/README.md
+      - tools/pyra_release.py
+      - .github/workflows/pyra-release.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 tools/pyra_release.py
